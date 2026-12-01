@@ -28,7 +28,7 @@ export interface MemberProfile {
     joinedServerAt: string;
     profile: {
         bio: string | null;
-        socialLinks: string[] | null;
+        socialLinks: Record<string, string | undefined> | null;
         AvatarSite: string | null;
         BannerSite: string | null;
     } | null;
