@@ -147,12 +147,14 @@ export default function ProfilePage() {
                                 <div className="flex flex-wrap items-center justify-center md:justify-end gap-2">
 
                                     {profile.profile?.socialLinks &&
+                                        typeof profile.profile.socialLinks === 'object' &&
+                                        !Array.isArray(profile.profile.socialLinks) &&
                                         Object.entries(profile.profile.socialLinks).map(([platform, url]) => {
                                             if (!url) return null;
                                             return (
                                                 <a
                                                     key={platform}
-                                                    href={url as string}
+                                                    href={url}
                                                     target="_blank"
                                                     rel="noopener noreferrer"
                                                     title={platform}
